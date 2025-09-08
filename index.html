@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERL'N - Premium Clothing Brand</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+        
+        const firebaseConfig = {
+            apiKey: "demo-key",
+            authDomain: "zerl-n-demo.firebaseapp.com",
+            projectId: "zerl-n-demo",
+            storageBucket: "zerl-n-demo.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:demo"
+        };
+        
+        window.firebaseApp = initializeApp(firebaseConfig);
+        window.auth = getAuth();
+        window.db = getFirestore();
+    </script>
+</head>
+<body>
+    <!-- Wooden Door Entrance Animation -->
+    <div id="entrance-door" class="door-container">
+        <div class="door-left"></div>
+        <div class="door-right"></div>
+        <div class="door-handle-left"></div>
+        <div class="door-handle-right"></div>
+        <div class="door-logo">
+            <h1>ZERL'N</h1>
+            <p>Premium Fashion</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <img src="https://images.pexels.com/photos/1127000/pexels-photo-1127000.jpeg?auto=compress&cs=tinysrgb&w=100&h=100" alt="ZERL'N Logo" class="logo-img">
+                    <span class="logo-text">ZERL'N</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link active" data-page="home" data-en="Home" data-ur="گھر">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="products" data-en="Products" data-ur="پروڈکٹس">Products</a></li>
+                        <li><a href="#" class="nav-link" data-page="services" data-en="Services" data-ur="خدمات">Services</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact" data-en="Contact" data-ur="رابطہ">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button class="search-toggle-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <button class="login-btn" data-en="Login" data-ur="لاگ ان">Login</button>
+                        <button class="signup-btn" data-en="Sign Up" data-ur="سائن اپ">Sign Up</button>
+                    </div>
+                    <div class="user-profile hidden">
+                        <img src="" alt="Profile" class="profile-img">
+                        <span class="profile-name"></span>
+                        <button class="profile-dropdown">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <button class="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar hidden">
+                <input type="text" placeholder="Search products..." class="search-input" data-en="Search products..." data-ur="پروڈکٹس تلاش کریں...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="search-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="nav-mobile hidden">
+            <ul class="mobile-nav-list">
+                <li><a href="#" class="nav-link active" data-page="home" data-en="Home" data-ur="گھر">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="products" data-en="Products" data-ur="پروڈکٹس">Products</a></li>
+                <li><a href="#" class="nav-link" data-page="services" data-en="Services" data-ur="خدمات">Services</a></li>
+                <li><a href="#" class="nav-link" data-page="contact" data-en="Contact" data-ur="رابطہ">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel hidden">
+        <div class="settings-content">
+            <h3 data-en="Settings" data-ur="سیٹنگز">Settings</h3>
+            <div class="setting-group">
+                <label data-en="Theme" data-ur="تھیم">Theme</label>
+                <div class="theme-toggle">
+                    <button class="theme-btn active" data-theme="light">
+                        <i class="fas fa-sun"></i>
+                        <span data-en="Light" data-ur="روشن">Light</span>
+                    </button>
+                    <button class="theme-btn" data-theme="dark">
+                        <i class="fas fa-moon"></i>
+                        <span data-en="Dark" data-ur="تاریک">Dark</span>
+                    </button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label data-en="Language" data-ur="زبان">Language</label>
+                <div class="language-toggle">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="ur">اردو</button>
+                </div>
+            </div>
+            <button class="settings-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <section class="page active" id="home-page">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-slider">
+                    <div class="slide active">
+                        <img src="https://images.pexels.com/photos/974911/pexels-photo-974911.jpeg?auto=compress&cs=tinysrgb&w=1200&h=600" alt="Collection 1">
+                        <div class="slide-content">
+                            <h2 data-en="New Summer Collection" data-ur="نیا گرمائی کلیکشن">New Summer Collection</h2>
+                            <p data-en="Discover the latest trends" data-ur="جدید ترین فیشن">Discover the latest trends</p>
+                            <button class="cta-btn" data-en="Shop Now" data-ur="ابھی خریدیں">Shop Now</button>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.pexels.com/photos/1261427/pexels-photo-1261427.jpeg?auto=compress&cs=tinysrgb&w=1200&h=600" alt="Collection 2">
+                        <div class="slide-content">
+                            <h2 data-en="Premium Quality" data-ur="اعلیٰ معیار">Premium Quality</h2>
+                            <p data-en="Crafted with care" data-ur="احتیاط سے بنایا گیا">Crafted with care</p>
+                            <button class="cta-btn" data-en="Explore" data-ur="دریافت کریں">Explore</button>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=1200&h=600" alt="Collection 3">
+                        <div class="slide-content">
+                            <h2 data-en="Special Offers" data-ur="خصوصی آفرز">Special Offers</h2>
+                            <p data-en="Up to 50% Off" data-ur="50٪ تک رعایت">Up to 50% Off</p>
+                            <button class="cta-btn" data-en="Shop Sale" data-ur="سیل خریدیں">Shop Sale</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <div class="featured-products">
+                <div class="container">
+                    <h2 class="section-title" data-en="Featured Products" data-ur="نمایاں پروڈکٹس">Featured Products</h2>
+                    <div class="products-grid" id="featured-products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <div class="container">
+                    <h2 class="section-title" data-en="Customer Reviews" data-ur="کسٹمر ریویوز">Customer Reviews</h2>
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p data-en="Amazing quality and fast delivery!" data-ur="بہترین کوالٹی اور تیز ترسیل!">"Amazing quality and fast delivery!"</p>
+                            <div class="reviewer">
+                                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100&h=100" alt="Customer">
+                                <span>Ahmed Khan</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p data-en="Love the designs and fabric quality" data-ur="ڈیزائن اور کپڑے کی کوالٹی بہترین ہے">"Love the designs and fabric quality"</p>
+                            <div class="reviewer">
+                                <img src="https://images.pexels.com/photos/1102341/pexels-photo-1102341.jpeg?auto=compress&cs=tinysrgb&w=100&h=100" alt="Customer">
+                                <span>Fatima Ali</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p data-en="Excellent customer service!" data-ur="بہترین کسٹمر سروس!">"Excellent customer service!"</p>
+                            <div class="reviewer">
+                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100&h=100" alt="Customer">
+                                <span>Hassan Sheikh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section class="page" id="products-page">
+            <div class="container">
+                <div class="products-header">
+                    <h2 class="section-title" data-en="Our Products" data-ur="ہمارے پروڈکٹس">Our Products</h2>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label data-en="Category" data-ur="قسم">Category</label>
+                            <select class="category-filter">
+                                <option value="all" data-en="All Categories" data-ur="تمام اقسام">All Categories</option>
+                                <option value="shirts" data-en="Shirts" data-ur="قمیص">Shirts</option>
+                                <option value="pants" data-en="Pants" data-ur="پینٹ">Pants</option>
+                                <option value="dresses" data-en="Dresses" data-ur="لباس">Dresses</option>
+                                <option value="accessories" data-en="Accessories" data-ur="لوازمات">Accessories</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label data-en="Price" data-ur="قیمت">Price</label>
+                            <select class="price-filter">
+                                <option value="all" data-en="All Prices" data-ur="تمام قیمتیں">All Prices</option>
+                                <option value="low-high" data-en="Low to High" data-ur="کم سے زیادہ">Low to High</option>
+                                <option value="high-low" data-en="High to Low" data-ur="زیادہ سے کم">High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page -->
+        <section class="page" id="services-page">
+            <div class="container">
+                <h2 class="section-title" data-en="Our Services" data-ur="ہماری خدمات">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 data-en="Free Shipping" data-ur="مفت ترسیل">Free Shipping</h3>
+                        <p data-en="Free delivery on orders over Rs. 2000" data-ur="2000 روپے سے زیادہ آرڈر پر مفت ڈیلیوری">Free delivery on orders over Rs. 2000</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <h3 data-en="Easy Returns" data-ur="آسان واپسی">Easy Returns</h3>
+                        <p data-en="30-day return policy" data-ur="30 دن کی واپسی پالیسی">30-day return policy</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 data-en="24/7 Support" data-ur="24/7 سپورٹ">24/7 Support</h3>
+                        <p data-en="Round the clock customer service" data-ur="مستقل کسٹمر سروس">Round the clock customer service</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 data-en="Secure Payment" data-ur="محفوظ پیمنٹ">Secure Payment</h3>
+                        <p data-en="Safe and secure payment methods" data-ur="محفوظ اور محفوظ پیمنٹ کے طریقے">Safe and secure payment methods</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section class="page" id="contact-page">
+            <div class="container">
+                <h2 class="section-title" data-en="Contact Us" data-ur="رابطہ کریں">Contact Us</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4 data-en="Address" data-ur="پتہ">Address</h4>
+                                <p data-en="123 Fashion Street, Lahore, Pakistan" data-ur="123 فیشن سٹریٹ، لاہور، پاکستان">123 Fashion Street, Lahore, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4 data-en="Phone" data-ur="فون">Phone</h4>
+                                <p>+92 300 1234567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4 data-en="Email" data-ur="ای میل">Email</h4>
+                                <p>info@zerln.com</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <h4 data-en="Follow Us" data-ur="ہمیں فالو کریں">Follow Us</h4>
+                            <div class="social-icons">
+                                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <input type="text" name="name" placeholder="Your Name" data-en="Your Name" data-ur="آپ کا نام" required>
+                            <input type="email" name="email" placeholder="Your Email" data-en="Your Email" data-ur="آپ کا ای میل" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" name="phone" placeholder="Phone Number" data-en="Phone Number" data-ur="فون نمبر" required>
+                            <input type="text" name="subject" placeholder="Subject" data-en="Subject" data-ur="موضوع" required>
+                        </div>
+                        <textarea name="message" placeholder="Your Message" data-en="Your Message" data-ur="آپ کا پیغام" required></textarea>
+                        <button type="submit" class="submit-btn" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Modal -->
+        <div class="modal hidden" id="product-modal">
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="product-detail">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img id="main-product-image" src="" alt="">
+                            <div class="zoom-lens hidden"></div>
+                            <div class="zoom-result hidden"></div>
+                        </div>
+                        <div class="thumbnail-images">
+                            <!-- Thumbnails will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"></h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(245 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 0</span>
+                            <span class="original-price">Rs. 0</span>
+                            <span class="discount">0% OFF</span>
+                        </div>
+                        <div class="product-description">
+                            <!-- Description will be loaded here -->
+                        </div>
+                        <div class="product-options">
+                            <div class="option-group">
+                                <label data-en="Size" data-ur="سائز">Size</label>
+                                <div class="size-options">
+                                    <!-- Size options will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="option-group">
+                                <label data-en="Color" data-ur="رنگ">Color</label>
+                                <div class="color-options">
+                                    <!-- Color options will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-stock">
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-en="Add to Cart" data-ur="کارٹ میں شامل کریں">Add to Cart</button>
+                            <button class="buy-now-btn" data-en="Buy Now" data-ur="ابھی خریدیں">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <section class="page" id="cart-page">
+            <div class="container">
+                <h2 class="section-title" data-en="Shopping Cart" data-ur="شاپنگ کارٹ">Shopping Cart</h2>
+                <div class="cart-content">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span data-en="Subtotal" data-ur="کل">Subtotal</span>
+                            <span class="subtotal">Rs. 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span data-en="Delivery" data-ur="ڈیلیوری">Delivery</span>
+                            <span class="delivery-charges">Rs. 200</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span data-en="Total" data-ur="کل">Total</span>
+                            <span class="total-amount">Rs. 0</span>
+                        </div>
+                        <button class="checkout-btn" data-en="Proceed to Checkout" data-ur="چیک آؤٹ پر جائیں">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Modal -->
+        <div class="modal hidden" id="checkout-modal">
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="checkout-content">
+                    <h3 data-en="Checkout" data-ur="چیک آؤٹ">Checkout</h3>
+                    <form id="checkout-form">
+                        <div class="form-section">
+                            <h4 data-en="Shipping Information" data-ur="ڈیلیوری کی معلومات">Shipping Information</h4>
+                            <div class="form-row">
+                                <input type="text" name="fullName" placeholder="Full Name" data-en="Full Name" data-ur="پورا نام" required>
+                                <input type="tel" name="phone" placeholder="Phone Number" data-en="Phone Number" data-ur="فون نمبر" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="email" name="email" placeholder="Email" data-en="Email" data-ur="ای میل" required>
+                                <input type="text" name="city" placeholder="City" data-en="City" data-ur="شہر" required>
+                            </div>
+                            <textarea name="address" placeholder="Complete Address" data-en="Complete Address" data-ur="مکمل پتہ" required></textarea>
+                        </div>
+                        <div class="form-section">
+                            <h4 data-en="Payment Method" data-ur="ادائیگی کا طریقہ">Payment Method</h4>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod" checked>
+                                    <span data-en="Cash on Delivery" data-ur="ڈیلیوری پر نقد">Cash on Delivery</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card">
+                                    <span data-en="Credit/Debit Card" data-ur="کریڈٹ/ڈیبٹ کارڈ">Credit/Debit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="bank">
+                                    <span data-en="Bank Transfer" data-ur="بینک ٹرانسفر">Bank Transfer</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="order-summary">
+                            <h4 data-en="Order Summary" data-ur="آرڈر کا خلاصہ">Order Summary</h4>
+                            <div class="checkout-items" id="checkout-items">
+                                <!-- Order items will be loaded here -->
+                            </div>
+                            <div class="summary-row">
+                                <span data-en="Delivery Charges" data-ur="ڈیلیوری چارجز">Delivery Charges</span>
+                                <span>Rs. 200</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span data-en="Total Amount" data-ur="کل رقم">Total Amount</span>
+                                <span class="checkout-total">Rs. 0</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="place-order-btn" data-en="Place Order" data-ur="آرڈر دیں">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Modals -->
+        <div class="modal hidden" id="login-modal">
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="auth-content">
+                    <h3 data-en="Login" data-ur="لاگ ان">Login</h3>
+                    <form id="login-form">
+                        <input type="email" name="email" placeholder="Email" data-en="Email" data-ur="ای میل" required>
+                        <input type="password" name="password" placeholder="Password" data-en="Password" data-ur="پاس ورڈ" required>
+                        <button type="submit" data-en="Login" data-ur="لاگ ان">Login</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span data-en="or" data-ur="یا">or</span>
+                    </div>
+                    <button class="google-signin-btn">
+                        <i class="fab fa-google"></i>
+                        <span data-en="Sign in with Google" data-ur="گوگل کے ساتھ لاگ ان">Sign in with Google</span>
+                    </button>
+                    <div class="auth-switch">
+                        <span data-en="Don't have an account?" data-ur="اکاؤنٹ نہیں ہے؟">Don't have an account?</span>
+                        <a href="#" class="switch-to-signup" data-en="Sign Up" data-ur="سائن اپ">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal hidden" id="signup-modal">
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="auth-content">
+                    <h3 data-en="Sign Up" data-ur="سائن اپ">Sign Up</h3>
+                    <form id="signup-form">
+                        <div class="profile-photo-upload">
+                            <div class="photo-preview">
+                                <img id="profile-preview" src="https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&w=100&h=100" alt="Profile">
+                            </div>
+                            <label for="profile-photo" class="photo-upload-btn">
+                                <i class="fas fa-camera"></i>
+                                <span data-en="Upload Photo" data-ur="تصویر اپلوڈ کریں">Upload Photo</span>
+                            </label>
+                            <input type="file" id="profile-photo" accept="image/*" hidden>
+                        </div>
+                        <input type="text" name="name" placeholder="Full Name" data-en="Full Name" data-ur="پورا نام" required>
+                        <input type="email" name="email" placeholder="Email" data-en="Email" data-ur="ای میل" required>
+                        <input type="password" name="password" placeholder="Password" data-en="Password" data-ur="پاس ورڈ" required>
+                        <button type="submit" data-en="Sign Up" data-ur="سائن اپ">Sign Up</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span data-en="or" data-ur="یا">or</span>
+                    </div>
+                    <button class="google-signin-btn">
+                        <i class="fab fa-google"></i>
+                        <span data-en="Sign up with Google" data-ur="گوگل کے ساتھ سائن اپ">Sign up with Google</span>
+                    </button>
+                    <div class="auth-switch">
+                        <span data-en="Already have an account?" data-ur="پہلے سے اکاؤنٹ ہے؟">Already have an account?</span>
+                        <a href="#" class="switch-to-login" data-en="Login" data-ur="لاگ ان">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <section class="page" id="profile-page">
+            <div class="container">
+                <div class="profile-content">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img id="profile-avatar" src="" alt="Profile">
+                            <button class="edit-avatar-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name-display"></h2>
+                            <p class="profile-email-display"></p>
+                            <button class="edit-profile-btn" data-en="Edit Profile" data-ur="پروفائل ایڈٹ کریں">Edit Profile</button>
+                        </div>
+                    </div>
+                    <div class="profile-sections">
+                        <div class="profile-section">
+                            <h3 data-en="Order History" data-ur="آرڈر کی تاریخ">Order History</h3>
+                            <div class="orders-list" id="orders-list">
+                                <!-- Orders will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="profile-section">
+                            <h3 data-en="Account Settings" data-ur="اکاؤنٹ کی ترتیبات">Account Settings</h3>
+                            <form id="profile-form" class="profile-edit-form hidden">
+                                <input type="text" name="name" placeholder="Full Name" data-en="Full Name" data-ur="پورا نام" required>
+                                <input type="email" name="email" placeholder="Email" data-en="Email" data-ur="ای میل" required>
+                                <input type="tel" name="phone" placeholder="Phone" data-en="Phone" data-ur="فون">
+                                <textarea name="address" placeholder="Address" data-en="Address" data-ur="پتہ"></textarea>
+                                <div class="form-actions">
+                                    <button type="submit" data-en="Save Changes" data-ur="تبدیلیاں محفوظ کریں">Save Changes</button>
+                                    <button type="button" class="cancel-edit-btn" data-en="Cancel" data-ur="منسوخ">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span data-en="Home" data-ur="گھر">Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-page="products">
+            <i class="fas fa-th-large"></i>
+            <span data-en="Products" data-ur="پروڈکٹس">Products</span>
+        </a>
+        <a href="#" class="bottom-nav-item cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span data-en="Cart" data-ur="کارٹ">Cart</span>
+            <span class="cart-badge">0</span>
+        </a>
+        <a href="#" class="bottom-nav-item profile-nav">
+            <i class="fas fa-user"></i>
+            <span data-en="Profile" data-ur="پروفائل">Profile</span>
+        </a>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
